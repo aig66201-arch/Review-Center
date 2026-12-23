@@ -1,0 +1,7 @@
+name = "board-exam-review-center"
+main = "src/worker.js"
+compatibility_date = "2026-12-23"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
