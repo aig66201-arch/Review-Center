@@ -2,16 +2,23 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Starter API endpoint. Add authentication, question-bank and result APIs here.
     if (url.pathname === "/api/health") {
       return Response.json({
         ok: true,
-        app: "Board Exam Review Center",
-        message: "Cloudflare Worker is running."
+        service: "ReviewHub Board Exam Review Center",
+        timestamp: new Date().toISOString()
       });
     }
 
-    // Serve the review-center frontend from ./public.
-    return env.ASSETS.fetch(request);
+    // Serve public/index.html and other static assets instead of returning
+    // a default Hello World response.
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
+    return new Response("Static assets binding is not configured. Check wrangler.toml.", {
+      status: 500,
+      headers: { "content-type": "text/plain; charset=utf-8" }
+    });
   }
 };
