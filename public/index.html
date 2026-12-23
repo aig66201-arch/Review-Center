@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Practice, prepare, and track your progress for professional board examinations.">
+  <title>ReviewHub — Board Exam Review Center</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#0b1220; --panel:#121d30; --panel2:#17243a; --line:#26364e;
+      --text:#f3f6fc; --muted:#9aabc2; --green:#5ee0a0; --blue:#79aaff;
+      --radius:18px; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}
+    button{font:inherit;cursor:pointer}
+    .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+    aside{border-right:1px solid var(--line);padding:26px 18px;background:#0e1829}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 9px 30px}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#5ee0a0,#58a5ff);display:grid;place-items:center;color:#071525;font-weight:900}
+    .brand strong{display:block;font-size:15px;letter-spacing:.01em}
+    .brand small{color:var(--muted);font-size:11px}
+    .nav-label{padding:12px 10px 8px;color:#71839d;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .nav{display:grid;gap:5px}
+    .nav button{border:0;background:transparent;color:#aab9cd;text-align:left;padding:12px;border-radius:11px;display:flex;gap:12px;align-items:center}
+    .nav button.active,.nav button:hover{background:#1b2b42;color:#fff}
+    .nav button.active{box-shadow:inset 3px 0 var(--green)}
+    .nav .ico{width:20px;text-align:center}
+    .side-note{margin:38px 5px 0;padding:15px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.6}
+    main{min-width:0;padding:30px clamp(18px,4vw,48px) 60px;max-width:1500px;width:100%;margin:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}
+    .crumb{color:var(--muted);font-size:13px}
+    .profile{display:flex;align-items:center;gap:10px;color:#dce6f4;font-size:13px}
+    .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#253a56;color:#a9d7ff;font-weight:800}
+    h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.04em;margin:0 0 8px}
+    .sub{color:var(--muted);margin:0;line-height:1.6}
+    .hero{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:28px;border:1px solid #315144;border-radius:22px;background:linear-gradient(110deg,#183b36,#172c43 70%,#1b2b48);margin:25px 0}
+    .hero h2{font-size:clamp(21px,3vw,29px);margin:0 0 8px}
+    .hero p{color:#c2d4dc;margin:0;max-width:550px;line-height:1.6}
+    .hero-tag{white-space:nowrap;border:1px solid #6be0a366;color:#a6f2c9;border-radius:999px;padding:9px 13px;font-size:11px;font-weight:800;letter-spacing:.08em}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 15px}
+    .section-head h2{font-size:18px;margin:0}
+    .link-btn{border:0;background:transparent;color:var(--green);font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+    .stat{padding:17px}
+    .stat-top{color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+    .stat strong{display:block;font-size:27px;margin-top:10px}
+    .stat small{color:#8296b0;font-size:11px}
+    .exam-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .exam{padding:18px;transition:border-color .15s,transform .15s}
+    .exam:hover{border-color:#52765f;transform:translateY(-2px)}
+    .exam-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#20354b;font-size:21px;margin-bottom:17px}
+    .exam h3{font-size:15px;margin:0 0 7px}
+    .exam p{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px;margin:0 0 15px}
+    .exam-foot{display:flex;justify-content:space-between;align-items:center;color:#91a4bd;font-size:11px}
+    .primary,.secondary{border:0;border-radius:11px;padding:11px 15px;font-weight:750;font-size:13px}
+    .primary{background:var(--green);color:#092017}
+    .primary:hover{filter:brightness(1.06)}
+    .secondary{background:#24354e;color:#e3ecf8;border:1px solid #344a67}
+    .wide{width:100%}
+    .practice-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+    .question-card{padding:24px}
+    .q-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+    .progress{height:6px;background:#27374d;border-radius:99px;margin:14px 0 25px;overflow:hidden}
+    .progress span{height:100%;display:block;background:var(--green);width:0;transition:width .2s}
+    .question-card h2{font-size:20px;line-height:1.5;margin:0 0 20px}
+    .answers{display:grid;gap:10px}
+    .answer{width:100%;text-align:left;padding:14px;border:1px solid #34465e;background:#17243a;color:#e8eef8;border-radius:12px;display:flex;gap:12px;align-items:center}
+    .answer:hover{border-color:#6e9e91}
+    .answer.selected{border-color:var(--green);background:#1b3a36}
+    .answer.correct{border-color:var(--green);background:#173b30}
+    .answer.wrong{border-color:#ef8585;background:#40252e}
+    .letter{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:#2a3b54;color:#c4d2e5;font-size:12px;font-weight:800;flex:none}
+    .feedback{margin-top:16px;padding:13px;border-radius:11px;background:#1c3045;color:#cbd8e8;font-size:13px;line-height:1.6}
+    .question-actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+    .side-card{padding:19px;height:max-content}
+    .side-card h3{margin:0 0 12px;font-size:14px}
+    .side-card p{color:var(--muted);font-size:12px;line-height:1.6}
+    .hidden{display:none!important}
+    .empty{padding:38px;text-align:center;color:var(--muted)}
+    .result-score{font-size:48px;font-weight:850;color:var(--green);letter-spacing:-.05em}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e5f7ed;color:#123524;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 10px 35px #0005;display:none}
+    @media(max-width:980px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}.brand{padding:4px 5px 12px}.nav-label,.side-note{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 12px}.exam-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){main{padding:20px 15px 45px}.topbar{margin-bottom:22px}.hero{align-items:flex-start;flex-direction:column;padding:21px}.stats{grid-template-columns:1fr}.exam-grid{grid-template-columns:1fr}.practice-layout{grid-template-columns:1fr}.profile span{display:none}.question-card{padding:17px}.question-actions button{flex:1}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><div class="brand-mark">R</div><div><strong>ReviewHub</strong><small>BOARD EXAM REVIEW CENTER</small></div></div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-view="dashboard"><span class="ico">⌂</span> Dashboard</button>
+      <button data-view="exams"><span class="ico">▤</span> Review programs</button>
+      <button data-view="practice"><span class="ico">✓</span> Practice quiz</button>
+      <button data-view="results"><span class="ico">▥</span> My results</button>
+    </nav>
+    <div class="side-note"><strong style="color:#dce8f5">Study at your pace.</strong><br>This is a starter template. Connect a real question bank and student accounts before using it for an actual review program.</div>
+  </aside>
+  <main>
+    <div class="topbar"><div class="crumb">ReviewHub <span style="color:#536780">/</span> <span id="crumb-current">Dashboard</span></div><div class="profile"><div class="avatar">S</div><span>Student preview</span></div></div>
+
+    <section id="view-dashboard">
+      <h1>Prepare with confidence.</h1>
+      <p class="sub">Build your knowledge, practice consistently, and get ready for your professional examination.</p>
+      <div class="hero"><div><h2>Your next step starts here.</h2><p>Choose a review program, answer practice questions, and learn from every explanation.</p></div><span class="hero-tag">BOARD EXAM PREPARATION</span></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-top">Quizzes completed <span>✓</span></div><strong id="stat-quizzes">0</strong><small>Completed in this session</small></div>
+        <div class="stat"><div class="stat-top">Questions answered <span>▤</span></div><strong id="stat-answered">0</strong><small>Across practice attempts</small></div>
+        <div class="stat"><div class="stat-top">Average accuracy <span>◎</span></div><strong id="stat-accuracy">—</strong><small>Based on completed attempts</small></div>
+      </div>
+      <div class="section-head"><h2>Explore review programs</h2><button class="link-btn" data-goto="exams">View all</button></div>
+      <div class="exam-grid" id="dashboard-exams"></div>
+    </section>
+
+    <section id="view-exams" class="hidden">
+      <h1>Review programs</h1><p class="sub">Select an examination category to begin your preparation.</p>
+      <div class="section-head"><h2>Available categories</h2></div>
+      <div class="exam-grid" id="all-exams"></div>
+    </section>
+
+    <section id="view-practice" class="hidden">
+      <h1>Practice quiz</h1><p class="sub" id="practice-sub">Answer each question and check the explanation.</p>
+      <div id="quiz-empty" class="card empty">Choose a review program to start a practice quiz.<br><br><button class="primary" data-goto="exams">Browse programs</button></div>
+      <div id="quiz-area" class="practice-layout hidden">
+        <div class="card question-card">
+          <div class="q-meta"><span id="q-category">Practice</span><span id="q-count">Question 1 of 5</span></div>
+          <div class="progress"><span id="q-progress"></span></div>
+          <h2 id="q-text"></h2>
+          <div class="answers" id="q-answers"></div>
+          <div id="q-feedback" class="feedback hidden" aria-live="polite"></div>
+          <div class="question-actions"><button class="secondary" id="q-prev">Previous</button><button class="primary" id="q-next">Check answer</button></div>
+        </div>
+        <div class="card side-card"><h3>Quiz guide</h3><p>Read each question carefully. Select one answer, then check it to see the correct answer and explanation.</p><p><strong style="color:#dce8f5">Demo mode</strong><br>These are sample questions only. Replace them with verified, exam-specific questions before publishing.</p><button class="secondary wide" id="quit-quiz">Exit quiz</button></div>
+      </div>
+      <div id="quiz-result" class="card empty hidden"><div class="result-score" id="result-score">0%</div><h2>Practice completed</h2><p id="result-detail"></p><button class="primary" id="retry-quiz">Try again</button></div>
+    </section>
+
+    <section id="view-results" class="hidden">
+      <h1>My results</h1><p class="sub">A summary of your practice attempts in this browser session.</p>
+      <div class="section-head"><h2>Recent attempts</h2></div>
+      <div class="card" id="results-list"><div class="empty">No completed quizzes yet. Finish a practice quiz to see your results here.</div></div>
+    </section>
+    <footer style="margin-top:44px;color:#60728c;font-size:11px">© 2026 ReviewHub · Board Exam Review Center starter</footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const programs = [
+  {id:"accountancy",name:"Accountancy",short:"CPA Licensure Examination",icon:"📊",desc:"Financial accounting, auditing, taxation, and related topics."},
+  {id:"nursing",name:"Nursing",short:"Nurse Licensure Examination",icon:"🩺",desc:"Nursing fundamentals, clinical care, and professional practice."},
+  {id:"criminology",name:"Criminology",short:"Criminologists Licensure Examination",icon:"⚖️",desc:"Criminal jurisprudence, law enforcement, and criminological studies."},
+  {id:"education",name:"Professional Education",short:"Licensure Examination for Teachers",icon:"📚",desc:"Professional education, teaching principles, and assessment."},
+  {id:"engineering",name:"Engineering",short:"Engineering licensure review",icon:"⚙️",desc:"A flexible space for engineering examination review subjects."},
+  {id:"civil-service",name:"Civil Service",short:"Civil Service Examination",icon:"🏛️",desc:"Verbal, numerical, analytical, and general information practice."}
+];
+const demoQuestions = [
+  {q:"Which statement best describes the purpose of a professional code of ethics?",a:["To replace all applicable laws","To guide professional conduct and decision-making","To guarantee promotion","To eliminate the need for supervision"],correct:1,why:"A professional code of ethics establishes standards and principles that guide responsible professional behavior."},
+  {q:"Which is the best first step when evaluating a source of information?",a:["Share it immediately","Check its author, evidence, and publication context","Assume it is correct if it looks formal","Use the number of comments as proof"],correct:1,why:"Evaluating authorship, evidence, and context helps establish a source's credibility and reliability."},
+  {q:"A test consistently produces similar results under the same conditions. This quality is called:",a:["Validity","Reliability","Objectivity","Practicality"],correct:1,why:"Reliability refers to the consistency or stability of measurement results."},
+  {q:"Which approach is most appropriate when a question is unclear during an examination?",a:["Choose randomly without reading again","Ignore all remaining instructions","Re-read the question and identify exactly what it asks","Change answers repeatedly without a reason"],correct:2,why:"Careful reading helps identify the task, relevant details, and any qualifiers in the question."},
+  {q:"What is the main purpose of reviewing incorrect answers after a practice test?",a:["Memorize the option letters","Identify knowledge gaps and correct misunderstandings","Avoid taking another test","Compare completion speed only"],correct:1,why:"Reviewing mistakes turns an assessment into a learning opportunity and helps target future study."}
+];
+let activeProgram = null, current = 0, selected = {}, checked = {}, attempts = [];
+const $ = id => document.getElementById(id);
+function showView(name){
+  document.querySelectorAll("main section[id^='view-']").forEach(s=>s.classList.add("hidden"));
+  $("view-"+name).classList.remove("hidden");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+  $("crumb-current").textContent=({dashboard:"Dashboard",exams:"Review programs",practice:"Practice quiz",results:"My results"})[name];
+}
+function card(p){return `<article class="card exam"><div class="exam-icon">${p.icon}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="exam-foot"><span>${p.short}</span></div><button class="primary wide" style="margin-top:15px" onclick="startQuiz('${p.id}')">Start practice</button></article>`}
+function renderPrograms(){$("dashboard-exams").innerHTML=programs.slice(0,3).map(card).join("");$("all-exams").innerHTML=programs.map(card).join("")}
+function startQuiz(id){
+  activeProgram=programs.find(p=>p.id===id);current=0;selected={};checked={};
+  $("quiz-empty").classList.add("hidden");$("quiz-result").classList.add("hidden");$("quiz-area").classList.remove("hidden");
+  $("practice-sub").textContent=activeProgram.name+" · "+activeProgram.short;
+  showView("practice");renderQuestion();
+}
+function renderQuestion(){
+  const q=demoQuestions[current];$("q-category").textContent=activeProgram.name+" · Demo set";
+  $("q-count").textContent=`Question ${current+1} of ${demoQuestions.length}`;
+  $("q-progress").style.width=((current+1)/demoQuestions.length*100)+"%";$("q-text").textContent=q.q;
+  $("q-answers").innerHTML=q.a.map((a,i)=>`<button class="answer ${selected[current]===i?"selected":""} ${checked[current]!==undefined?(i===q.correct?"correct":selected[current]===i?"wrong":""):""}" data-answer="${i}" ${checked[current]!==undefined?"disabled":""}><span class="letter">${"ABCD"[i]}</span><span>${a}</span></button>`).join("");
+  $("q-answers").querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{selected[current]=Number(b.dataset.answer);renderQuestion()}));
+  const feedback=$("q-feedback");
+  if(checked[current]!==undefined){feedback.classList.remove("hidden");feedback.textContent=(selected[current]===q.correct?"Correct! ":"Not quite. The correct answer is "+ "ABCD"[q.correct]+". ")+q.why}
+  else feedback.classList.add("hidden");
+  $("q-prev").disabled=current===0;$("q-prev").style.opacity=current===0?".45":"1";
+  $("q-next").textContent=checked[current]===undefined?"Check answer":current===demoQuestions.length-1?"Finish quiz":"Next question";
+}
+$("q-prev").addEventListener("click",()=>{if(current>0){current--;renderQuestion()}});
+$("q-next").addEventListener("click",()=>{
+  if(checked[current]===undefined){
+    if(selected[current]===undefined){toast("Please select an answer first.");return}
+    checked[current]=true;renderQuestion();return;
+  }
+  if(current<demoQuestions.length-1){current++;renderQuestion();return}
+  finishQuiz();
+});
+function finishQuiz(){
+  const score=demoQuestions.reduce((n,q,i)=>n+(selected[i]===q.correct?1:0),0);
+  const result={name:activeProgram.name,score,total:demoQuestions.length,date:new Date().toLocaleString()};
+  attempts.unshift(result);$("quiz-area").classList.add("hidden");$("quiz-result").classList.remove("hidden");
+  $("result-score").textContent=Math.round(score/result.total*100)+"%";
+  $("result-detail").textContent=`You answered ${score} out of ${result.total} questions correctly in ${activeProgram.name}.`;
+  updateStats();renderResults();
+}
+function updateStats(){
+  const answered=attempts.reduce((n,a)=>n+a.total,0),correct=attempts.reduce((n,a)=>n+a.score,0);
+  $("stat-quizzes").textContent=attempts.length;$("stat-answered").textContent=answered;
+  $("stat-accuracy").textContent=answered?Math.round(correct/answered*100)+"%":"—";
+}
+function renderResults(){
+  $("results-list").innerHTML=attempts.length?attempts.map(a=>`<div style="padding:17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center"><div><strong>${a.name}</strong><div style="color:var(--muted);font-size:11px;margin-top:5px">${a.date}</div></div><strong style="color:var(--green)">${a.score}/${a.total} · ${Math.round(a.score/a.total*100)}%</strong></div>`).join(""):'<div class="empty">No completed quizzes yet.</div>';
+}
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2200)}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
+$("quit-quiz").addEventListener("click",()=>{activeProgram=null;$("quiz-area").classList.add("hidden");$("quiz-empty").classList.remove("hidden");showView("exams")});
+$("retry-quiz").addEventListener("click",()=>activeProgram&&startQuiz(activeProgram.id));
+renderPrograms();renderResults();updateStats();
+</script>
+</body>
+</html>
