@@ -10,15 +10,19 @@ export default {
       });
     }
 
-    // Serve public/index.html and other static assets instead of returning
-    // a default Hello World response.
-    if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+    if (!env.ASSETS) {
+      return new Response(
+        "ReviewHub assets are not configured. Run `npx wrangler deploy` from the folder containing wrangler.toml.",
+        { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } }
+      );
     }
 
-    return new Response("Static assets binding is not configured. Check wrangler.toml.", {
-      status: 500,
-      headers: { "content-type": "text/plain; charset=utf-8" }
-    });
+    // Cloudflare Workers Static Assets: explicitly map the site root to index.html.
+    if (url.pathname === "/" || url.pathname === "") {
+      const indexUrl = new URL("/index.html", request.url);
+      return env.ASSETS.fetch(new Request(indexUrl, request));
+    }
+
+    return env.ASSETS.fetch(request);
   }
 };
