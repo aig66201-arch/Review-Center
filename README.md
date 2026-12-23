@@ -1,25 +1,43 @@
 # ReviewHub — Board Exam Review Center
 
-## This package targets your existing Worker
+This project is configured so Cloudflare Workers Static Assets serves the homepage and other public files directly. The Worker runs first only for `/api/*` requests.
 
-Your current website URL is `https://review-center.isu-bsais.workers.dev/`. The Worker name in `wrangler.toml` is therefore set to **`review-center`** so a deployment from this project updates that Worker instead of creating a differently named Worker with a different URL.
+## Required project layout
+
+```text
+review-center/
+├── wrangler.toml
+├── src/
+│   └── worker.js
+└── public/
+    └── index.html
+```
+
+## Deploy to the existing Worker
 
 1. Extract this ZIP.
-2. Open the folder containing `wrangler.toml`.
-3. Confirm you are logged into the Cloudflare account that owns `review-center`.
-4. Deploy from that exact folder:
+2. In Termux, `cd` into the extracted `review-center-static-fix` directory — the same directory that contains `wrangler.toml`.
+3. Confirm the files are present:
 
-```bash
-npx wrangler whoami
-npx wrangler deploy
-```
+   ```bash
+   ls -la
+   ls -la public
+   ```
 
-Review the deployment output. It should identify the Worker as `review-center`. Then open `https://review-center.isu-bsais.workers.dev/` and refresh. The root route serves `public/index.html`; `/api/health` returns JSON.
+4. Deploy this exact configuration:
 
-If Wrangler reports that the Worker does not exist, you may be logged into a different Cloudflare account. Do not create a new Worker under a different name if you want to keep the existing URL.
+   ```bash
+   npx wrangler deploy --config ./wrangler.toml
+   ```
 
-## Local preview
+5. Confirm Wrangler reports that it deployed Worker `review-center` and the `workers.dev` URL.
+6. Open `https://review-center.isu-bsais.workers.dev/` in a private/incognito tab.
 
-```bash
-npx wrangler dev
-```
+## Verify
+
+- Homepage: `https://review-center.isu-bsais.workers.dev/`
+- Health endpoint: `https://review-center.isu-bsais.workers.dev/api/health`
+
+The homepage should display **ReviewHub | Board Exam Review Center**. The health endpoint should return JSON with `"ok": true`.
+
+If Wrangler reports a different Worker name or a different deployed URL, stop and check the directory/configuration before assuming this URL was updated. This ZIP cannot deploy to your Cloudflare account by itself; you must run the deployment command while authenticated with Wrangler.
