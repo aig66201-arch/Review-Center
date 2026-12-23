@@ -10,19 +10,11 @@ export default {
       });
     }
 
-    if (!env.ASSETS) {
-      return new Response(
-        "ReviewHub assets are not configured. Run `npx wrangler deploy` from the folder containing wrangler.toml.",
-        { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } }
-      );
-    }
-
-    // Cloudflare Workers Static Assets: explicitly map the site root to index.html.
-    if (url.pathname === "/" || url.pathname === "") {
-      const indexUrl = new URL("/index.html", request.url);
-      return env.ASSETS.fetch(new Request(indexUrl, request));
-    }
-
-    return env.ASSETS.fetch(request);
+    // Only /api/* is configured to run through this Worker first.
+    // Static pages and assets are served directly by Cloudflare Assets.
+    return Response.json(
+      { ok: false, error: "API endpoint not found" },
+      { status: 404 }
+    );
   }
 };
